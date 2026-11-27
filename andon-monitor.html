@@ -170,7 +170,14 @@ body{background:#030710;color:var(--tx);font-family:'Noto Sans Thai',sans-serif;
 .view-badge{font-family:'Share Tech Mono';font-size:.6rem;letter-spacing:3px;color:#dceaf4;border:1px solid #dceaf4;border-radius:4px;padding:2px 8px;margin-top:4px;display:inline-block}
 
 .mon2{max-width:1280px}
-.lines{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lines .lc{padding:10px 12px;gap:10px}
+.lines .lc .tag{white-space:nowrap;font-size:.95rem;padding:1px 9px}
+.lines .lc .nm{font-size:.88rem;margin-top:3px;line-height:1.25}
+.lines .lc .ring{width:72px;height:72px}
+.lines .lc .ring div{font-size:.85rem}
+.lines .lc .stt b{font-size:1.1rem;letter-spacing:1px;line-height:1.1}
+.lines .lc .stt span{font-size:.68rem}
 .lc{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;border:2px solid var(--hl);background:linear-gradient(135deg,#061225,#050c16);box-shadow:0 0 22px color-mix(in srgb,var(--hl) 25%,transparent);--hl:#00b4ff;--c:#00e676}
 .lc.l2{--hl:#aa66ff}
 .lc .tag{font-family:'Bebas Neue';letter-spacing:2px;font-size:1.1rem;color:#fff;background:color-mix(in srgb,var(--hl) 35%,#000);border:1px solid var(--hl);border-radius:4px;padding:1px 12px}
@@ -198,7 +205,8 @@ body{background:#030710;color:var(--tx);font-family:'Noto Sans Thai',sans-serif;
 .top td,.top th{padding:5px 4px;font-size:.66rem}
 .bar{height:8px;border-radius:4px;background:#ff1744;display:block}
 .note{font-family:'Share Tech Mono';font-size:.55rem;letter-spacing:1px;text-align:center;color:var(--tx);opacity:.8}
-@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.charts,.lines{grid-template-columns:1fr}}
+@media(max-width:1400px){.lines{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}.lines{grid-template-columns:1fr 1fr}}
 
 .lock{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 30%,#0a1a30,#030710 70%);display:flex;align-items:center;justify-content:center;padding:20px}
 .lock.hide{display:none}
@@ -288,6 +296,11 @@ body{overflow-x:hidden}
   <div class="lines">
     <div class="lc" id="lc1"><div><span class="tag">LINE 1</span><div class="nm">Base Coat / Clear Coat</div></div><div id="ring1"></div><div class="stt"><b id="st1">—</b><span id="el1">—</span></div></div>
     <div class="lc l2" id="lc2"><div><span class="tag">LINE 2</span><div class="nm">New Primer</div></div><div id="ring2"></div><div class="stt"><b id="st2">—</b><span id="el2">—</span></div></div>
+    <div class="lc" id="lc3"><div><span class="tag">LINE 3</span><div class="nm">PT&amp;ED</div></div><div id="ring3"></div><div class="stt"><b id="st3">—</b><span id="el3">—</span></div></div>
+    <div class="lc" id="lc4"><div><span class="tag">LINE 4</span><div class="nm">PVC (NEW SEAL)</div></div><div id="ring4"></div><div class="stt"><b id="st4">—</b><span id="el4">—</span></div></div>
+    <div class="lc" id="lc5"><div><span class="tag">LINE 5</span><div class="nm">TOUCH-UP</div></div><div id="ring5"></div><div class="stt"><b id="st5">—</b><span id="el5">—</span></div></div>
+    <div class="lc" id="lc6"><div><span class="tag">LINE 6</span><div class="nm">WET SAND</div></div><div id="ring6"></div><div class="stt"><b id="st6">—</b><span id="el6">—</span></div></div>
+    <div class="lc" id="lc7"><div><span class="tag">LINE 7</span><div class="nm">DRY SAND</div></div><div id="ring7"></div><div class="stt"><b id="st7">—</b><span id="el7">—</span></div></div>
   </div>
 
   <div class="kpis">
@@ -300,7 +313,7 @@ body{overflow-x:hidden}
   </div>
 
   <div class="charts">
-    <div class="panel chart"><div class="ph"><span class="tt">▸ DOWNTIME รายชั่วโมง (นาที)</span></div><div id="chHour"></div><div class="legend"><span><i style="background:#00b4ff"></i>LINE 1</span><span><i style="background:#aa66ff"></i>LINE 2</span></div></div>
+    <div class="panel chart"><div class="ph"><span class="tt">▸ DOWNTIME รายชั่วโมง (นาที)</span></div><div id="chHour"></div><div class="legend" id="chHourLeg"></div></div>
     <div class="panel chart"><div class="ph"><span class="tt">▸ AVAILABILITY 8 วัน (%)</span></div><div id="chTrend"></div><div class="legend"><span style="color:#00e676">- - เป้า 95%</span><span><i style="background:#ff1744"></i>ต่ำกว่าเป้า</span></div></div>
     <div class="panel"><div class="ph"><span class="tt">▸ สาเหตุที่เกิดบ่อย (วันนี้)</span></div>
       <table class="dt-table top"><thead><tr><th>สาเหตุ</th><th>ครั้ง</th><th>นาที</th><th></th></tr></thead><tbody id="causeBody"></tbody></table></div>
@@ -390,6 +403,19 @@ var TYPES = {
   breakdown:    {icon:'🚨',label:'MACHINE BREAKDOWN', col:'#ff1744'},
   acknowledged: {icon:'🔵',label:'รับทราบแล้ว',       col:'#00b4ff'}
 };
+// ── LINES CONFIG (แก้ที่เดียว ใช้ทุกหน้า) ───────
+var LINES = [
+  {no:1, sid:'S1', path:'andon/station01', tag:'LINE 1', name:'Base Coat / Clear Coat', col:'#00b4ff'},
+  {no:2, sid:'S2', path:'andon/station02', tag:'LINE 2', name:'New Primer',             col:'#aa66ff'},
+  {no:3, sid:'S3', path:'andon/station03', tag:'LINE 3', name:'PT&ED',                  col:'#00e676'},
+  {no:4, sid:'S4', path:'andon/station04', tag:'LINE 4', name:'PVC (NEW SEAL)',         col:'#ffb21a'},
+  {no:5, sid:'S5', path:'andon/station05', tag:'LINE 5', name:'TOUCH-UP',               col:'#ff6b9d'},
+  {no:6, sid:'S6', path:'andon/station06', tag:'LINE 6', name:'WET SAND',               col:'#00d4c8'},
+  {no:7, sid:'S7', path:'andon/station07', tag:'LINE 7', name:'DRY SAND',               col:'#ff8a3d'}
+];
+function LN(n){ for(var i=0;i<LINES.length;i++) if(LINES[i].no===n) return LINES[i]; return null; }
+function LSID(sid){ for(var i=0;i<LINES.length;i++) if(LINES[i].sid===sid) return LINES[i]; return null; }
+
 
 function pad(n){ return String(n).padStart(2,'0'); }
 function dayKey(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
@@ -406,8 +432,13 @@ function startApp(){
   try{
     firebase.initializeApp(CFG);
     var db=firebase.database();
+    var lg=document.getElementById('chHourLeg');
+    if(lg) lg.innerHTML = LINES.map(function(L){ return '<span><i style="background:'+L.col+'"></i>'+L.tag+'</span>'; }).join('');
     db.ref('andon/station01').on('value',function(s){ setConn(true); var d=s.val(); if(d&&d.type) live[1]={type:d.type,ts:d.timestamp||Date.now()}; render(); },function(){ setConn(false); });
     db.ref('andon/station02').on('value',function(s){ setConn(true); var d=s.val(); if(d&&d.type) live[2]={type:d.type,ts:d.timestamp||Date.now()}; render(); });
+    LINES.filter(function(L){ return L.no>=3; }).forEach(function(L){
+      db.ref(L.path).on('value',function(s){ setConn(true); var d=s.val(); if(d&&d.type) live[L.no]={type:d.type,ts:d.timestamp||Date.now()}; render(); });
+    });
     // วันแรกที่เริ่มเก็บประวัติ (ดูทั้งที่เก็บใหม่ andon/events และที่เก็บเดิม andon/history/<วันที่>)
     var fdRes=[], fdN=0;
     function fdDone(){ fdN++; if(fdN<2) return; fdRes.sort(); firstDay=fdRes[0]||dayKey(new Date()); render(); }
@@ -455,9 +486,9 @@ function tick(){
 // ── คำนวณ ────────────────────────────────────
 // แปลงลำดับเหตุการณ์ของวันหนึ่ง → รายการ incident ต่อไลน์
 function buildIncidents(events){
-  var out=[], open={1:null,2:null};
+  var out=[], open={}; LINES.forEach(function(L){ open[L.no]=null; });
   events.forEach(function(ev){
-    var L=ev.line; if(L!==1&&L!==2) return;
+    var L=ev.line; if(!LN(L)) return;
     if(ev.type==='call'||ev.type==='breakdown'){
       var o=open[L];
       if(!o){ open[L]={line:L,type:ev.type,start:ev.ts,end:null,cause:ev.cause||'',detail:ev.detail||'',reporter:ev.reporter||'',ackTs:null,ackedBy:''}; }
@@ -468,7 +499,7 @@ function buildIncidents(events){
       var o3=open[L]; if(o3){ o3.end=ev.ts; out.push(o3); open[L]=null; }
     }
   });
-  [1,2].forEach(function(L){ if(open[L]) out.push(open[L]); });
+  LINES.forEach(function(Ln){ if(open[Ln.no]) out.push(open[Ln.no]); });
   out.sort(function(a,b){ return a.start-b.start; });
   return out;
 }
@@ -481,8 +512,8 @@ function dayMetrics(d,now){
   var key=dayKey(d), ws=dayStart(d), we=dayEnd(d);
   var events=hist[key]||[], incs=buildIncidents(events);
   var elapsed=Math.max(0,Math.min(now,we)-ws);
-  var down={1:0,2:0};
-  incs.forEach(function(i){ down[i.line]+=clipMs(i,ws,we,now); });
+  var down={}; LINES.forEach(function(L){ down[L.no]=0; });
+  incs.forEach(function(i){ if(down[i.line]==null) down[i.line]=0; down[i.line]+=clipMs(i,ws,we,now); });
   var av=function(L){ return elapsed>0? Math.max(0,(1-down[L]/elapsed)*100) : 100; };
   var closed=incs.filter(function(i){return i.end;});
   var mttr=closed.length? closed.reduce(function(a,i){return a+(i.end-i.start);},0)/closed.length : null;
@@ -490,10 +521,13 @@ function dayMetrics(d,now){
   var ack=acks.length? acks.reduce(function(a,i){return a+(i.ackTs-i.start);},0)/acks.length : null;
   var brk=incs.filter(function(i){return i.type==='breakdown';}).length;
   var calls=incs.length-brk;
-  var totalDown=down[1]+down[2];
-  var mtbf=brk>0? (2*elapsed-totalDown)/brk : null;
-  return {key:key,incs:incs,elapsed:elapsed,down:down,totalDown:totalDown,
-    avail:(av(1)+av(2))/2, avail1:av(1), avail2:av(2), brk:brk, calls:calls, mttr:mttr, mtbf:mtbf, ack:ack,
+  var totalDown=0; LINES.forEach(function(L){ totalDown+=down[L.no]||0; });
+  var NL=LINES.length;
+  var mtbf=brk>0? (NL*elapsed-totalDown)/brk : null;
+  var availL={}, availSum=0;
+  LINES.forEach(function(L){ availL[L.no]=av(L.no); availSum+=availL[L.no]; });
+  return {key:key,incs:incs,elapsed:elapsed,down:down,totalDown:totalDown,availL:availL,
+    avail:availSum/NL, avail1:availL[1], avail2:availL[2], brk:brk, calls:calls, mttr:mttr, mtbf:mtbf, ack:ack,
     hasEvents:events.length>0};
 }
 function hasData(key){ return firstDay && key>=firstDay; }
@@ -510,14 +544,18 @@ function render(){
   var yOK = hasData(dayKey(y)) && hist[dayKey(y)]!==undefined;
 
   // lines
-  [1,2].forEach(function(L){
+  LINES.forEach(function(Ln){
+    var L=Ln.no;
+    if(!live[L]) live[L]={type:'normal',ts:now};
     var t=TYPES[live[L].type]||TYPES.normal, el=document.getElementById('lc'+L);
+    if(!el) return;
     var alert=(live[L].type==='breakdown');
-    el.className='lc'+(L===2?' l2':'')+(alert?' bad':'');
+    el.className='lc'+(alert?' bad':'');
+    el.style.setProperty('--hl',Ln.col);
     el.style.setProperty('--c',t.col);
     document.getElementById('st'+L).textContent=t.icon+' '+t.label;
     document.getElementById('el'+L).textContent=fmtHMS(now-live[L].ts)+(live[L].type==='normal'?' นับจากสถานะล่าสุด':' กำลังดำเนินการ');
-    document.getElementById('ring'+L).innerHTML=ringSvg(L===1?M.avail1:M.avail2);
+    document.getElementById('ring'+L).innerHTML=ringSvg(M.availL[L]);
   });
 
   // KPIs
@@ -527,7 +565,8 @@ function render(){
   if(yOK){ var df=M.avail-Y.avail; kAD.className='d '+(df>=0?'up':'dn'); kAD.textContent=(df>=0?'▲ ':'▼ ')+Math.abs(df).toFixed(1)+' จากเมื่อวาน · เป้า '+TARGET+'%'; }
   else { kAD.className='d nt'; kAD.textContent='เป้า '+TARGET+'%'; }
   document.getElementById('kDown').innerHTML=Math.round(M.totalDown/60000)+'<small>นาที</small>';
-  document.getElementById('kDownD').textContent='L1 '+Math.round(M.down[1]/60000)+' · L2 '+Math.round(M.down[2]/60000);
+  var dparts=[]; LINES.forEach(function(L){ var m=Math.round((M.down[L.no]||0)/60000); if(m>0) dparts.push('L'+L.no+' '+m); });
+  document.getElementById('kDownD').textContent = dparts.length? dparts.join(' · ') : 'ยังไม่มี downtime วันนี้';
   document.getElementById('kBrk').textContent=M.brk;
   document.getElementById('kBrkD').textContent='เรียกหัวหน้า '+M.calls+' ครั้ง';
   var mm=function(ms){ return ms==null?null:ms/60000; };
@@ -543,21 +582,28 @@ function render(){
   // hourly chart
   var hrs=[],h0=SHIFT_START[0],h1=SHIFT_END[0];
   for(var h=h0;h<=h1;h++) hrs.push(h);
-  var b1={},b2={}; hrs.forEach(function(h){b1[h]=0;b2[h]=0;});
+  var B={}; LINES.forEach(function(L){ B[L.no]={}; hrs.forEach(function(h){ B[L.no][h]=0; }); });
   M.incs.forEach(function(inc){
     var ws=dayStart(today),we=dayEnd(today);
     var s=Math.max(inc.start,ws), e=Math.min(inc.end||now,we); if(e<=s) return;
     hrs.forEach(function(h){
       var hs=new Date(today.getFullYear(),today.getMonth(),today.getDate(),h,0,0).getTime(), he=hs+3600000;
-      var ov=Math.min(e,he)-Math.max(s,hs); if(ov>0) (inc.line===1?b1:b2)[h]+=ov/60000;
+      var ov=Math.min(e,he)-Math.max(s,hs); if(ov>0 && B[inc.line]) B[inc.line][h]+=ov/60000;
     });
   });
-  var mx=5; hrs.forEach(function(h){ mx=Math.max(mx,b1[h],b2[h]); }); mx=Math.ceil(mx/5)*5;
+  var tot={}; hrs.forEach(function(h){ var t2=0; LINES.forEach(function(L){ t2+=B[L.no][h]; }); tot[h]=t2; });
+  var mx=5; hrs.forEach(function(h){ mx=Math.max(mx,tot[h]); }); mx=Math.ceil(mx/5)*5;
   var W=470,H=190,bx=36,bw=(W-bx-10)/hrs.length,bars='',grid='';
   [0,mx/2,mx].forEach(function(v){ var y0=H-24-v/mx*(H-40); grid+='<line x1="'+bx+'" x2="'+W+'" y1="'+y0.toFixed(1)+'" y2="'+y0.toFixed(1)+'" stroke="#10263a"/><text x="'+(bx-6)+'" y="'+(y0+4).toFixed(1)+'" text-anchor="end">'+Math.round(v)+'</text>'; });
   hrs.forEach(function(h,i){
-    var x=bx+i*bw, a=b1[h]/mx*(H-40), b=b2[h]/mx*(H-40);
-    bars+='<rect x="'+(x+3).toFixed(1)+'" y="'+(H-24-a).toFixed(1)+'" width="'+(bw/2-4).toFixed(1)+'" height="'+a.toFixed(1)+'" fill="#00b4ff" rx="2"/><rect x="'+(x+bw/2).toFixed(1)+'" y="'+(H-24-b).toFixed(1)+'" width="'+(bw/2-4).toFixed(1)+'" height="'+b.toFixed(1)+'" fill="#aa66ff" rx="2"/><text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+pad(h)+'</text>';
+    var x=bx+i*bw, yb=H-24;
+    LINES.forEach(function(L){
+      var v=B[L.no][h]; if(v<=0) return;
+      var hgt=v/mx*(H-40);
+      bars+='<rect x="'+(x+3).toFixed(1)+'" y="'+(yb-hgt).toFixed(1)+'" width="'+(bw-8).toFixed(1)+'" height="'+hgt.toFixed(1)+'" fill="'+L.col+'" rx="1.5"/>';
+      yb-=hgt;
+    });
+    bars+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+pad(h)+'</text>';
   });
   document.getElementById('chHour').innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+grid+bars+'</svg>';
 
