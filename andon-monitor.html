@@ -170,8 +170,8 @@ body{background:#030710;color:var(--tx);font-family:'Noto Sans Thai',sans-serif;
 .view-badge{font-family:'Share Tech Mono';font-size:.6rem;letter-spacing:3px;color:#dceaf4;border:1px solid #dceaf4;border-radius:4px;padding:2px 8px;margin-top:4px;display:inline-block}
 
 .mon2{max-width:1280px}
-.lines{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.lines .lc{padding:10px 12px;gap:10px}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lines .lc{padding:10px 12px;gap:10px;min-width:0}
 .lines .lc .tag{white-space:nowrap;font-size:.95rem;padding:1px 9px}
 .lines .lc .nm{font-size:.88rem;margin-top:3px;line-height:1.25}
 .lines .lc .ring{width:72px;height:72px}
@@ -205,7 +205,6 @@ body{background:#030710;color:var(--tx);font-family:'Noto Sans Thai',sans-serif;
 .top td,.top th{padding:5px 4px;font-size:.66rem}
 .bar{height:8px;border-radius:4px;background:#ff1744;display:block}
 .note{font-family:'Share Tech Mono';font-size:.55rem;letter-spacing:1px;text-align:center;color:var(--tx);opacity:.8}
-@media(max-width:1400px){.lines{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.charts{grid-template-columns:1fr}.lines{grid-template-columns:1fr 1fr}}
 
 .lock{position:fixed;inset:0;z-index:300;background:radial-gradient(ellipse at 50% 30%,#0a1a30,#030710 70%);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -299,8 +298,6 @@ body{overflow-x:hidden}
     <div class="lc" id="lc3"><div><span class="tag">LINE 3</span><div class="nm">PT&amp;ED</div></div><div id="ring3"></div><div class="stt"><b id="st3">—</b><span id="el3">—</span></div></div>
     <div class="lc" id="lc4"><div><span class="tag">LINE 4</span><div class="nm">PVC (NEW SEAL)</div></div><div id="ring4"></div><div class="stt"><b id="st4">—</b><span id="el4">—</span></div></div>
     <div class="lc" id="lc5"><div><span class="tag">LINE 5</span><div class="nm">TOUCH-UP</div></div><div id="ring5"></div><div class="stt"><b id="st5">—</b><span id="el5">—</span></div></div>
-    <div class="lc" id="lc6"><div><span class="tag">LINE 6</span><div class="nm">WET SAND</div></div><div id="ring6"></div><div class="stt"><b id="st6">—</b><span id="el6">—</span></div></div>
-    <div class="lc" id="lc7"><div><span class="tag">LINE 7</span><div class="nm">DRY SAND</div></div><div id="ring7"></div><div class="stt"><b id="st7">—</b><span id="el7">—</span></div></div>
   </div>
 
   <div class="kpis">
@@ -409,9 +406,7 @@ var LINES = [
   {no:2, sid:'S2', path:'andon/station02', tag:'LINE 2', name:'New Primer',             col:'#aa66ff'},
   {no:3, sid:'S3', path:'andon/station03', tag:'LINE 3', name:'PT&ED',                  col:'#00e676'},
   {no:4, sid:'S4', path:'andon/station04', tag:'LINE 4', name:'PVC (NEW SEAL)',         col:'#ffb21a'},
-  {no:5, sid:'S5', path:'andon/station05', tag:'LINE 5', name:'TOUCH-UP',               col:'#ff6b9d'},
-  {no:6, sid:'S6', path:'andon/station06', tag:'LINE 6', name:'WET SAND',               col:'#00d4c8'},
-  {no:7, sid:'S7', path:'andon/station07', tag:'LINE 7', name:'DRY SAND',               col:'#ff8a3d'}
+  {no:5, sid:'S5', path:'andon/station05', tag:'LINE 5', name:'TOUCH-UP',               col:'#ff6b9d'}
 ];
 function LN(n){ for(var i=0;i<LINES.length;i++) if(LINES[i].no===n) return LINES[i]; return null; }
 function LSID(sid){ for(var i=0;i<LINES.length;i++) if(LINES[i].sid===sid) return LINES[i]; return null; }
